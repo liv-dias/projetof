@@ -62,12 +62,31 @@ void tratarInput(int tamanhoMSG, char msgMatriz[][5]){
     
 }
 
-char resolverCorrompimento(){ //FAZER (helô/Lívia!!!)
-    //retornar letras possíveis (?)
-}
+char resolverCorrompimento(char *msgCompleta, char alfabetoMorse[][5], char alfabeto[], int tamanhoAlfabeto){ //FAZER (helô/Lívia!!!)
+    //retornar letras possíveis
+    static char candidatos[28];
+    int count = 0;
+
+    for(int i = 0; i < tamanhoAlfabeto; i++){
+           if (strncmp(msgCompleta, alfabetoMorse[i], strlen(msgCompleta)-1) == 0){
+            candidatos[count++] = alfabeto[i];
+        }
+    }
+    candidatos[count] = '\0';
+        for (int i=0; i<count-1; i++){
+        for (int j=i+1; j<count; j++){
+            if (candidatos[i] > candidatos[j]){
+                char tmp = candidatos[i];
+                candidatos[i] = candidatos[j];
+                candidatos[j] = tmp;
+            }
+        }
+    }
+} 
+
 
 void decodificar(){//FAZER (helô/Lívia!!!)
-    resolverCorrompimento();
+    //resolverCorrompimento();
     //msgDecodificada[]=
     
     //alterar a matriz mensagem alfabeto! não precisa retornar nada, favor não printar nada nessas funções
@@ -92,9 +111,9 @@ int main(){
         decodificar(tamanhoMSG, msgTratada, msgDecodificada);//Obs: a função resolver corrompimento está dentro da função decodificar!!!
 
         //para debug(o for abaixo printa cada letra da mensagem tratada, podem usar se precisarem meninas!), deletar depois:
-        /*for (int i=0; i< (tamanhoMSG/5) && msgTratada[i][0] != '\0'; i++){
+        for (int i=0; i< (tamanhoMSG/5) && msgTratada[i][0] != '\0'; i++){
             printf("\nPalavra %d:>%s<", i+1, msgTratada[i]);
-        }*/
+        }
         //inserir gato
         printf("\nHmm, os nossos detetives chegaram a conclusão de que a sua mensagem significa: \n");
         printf("\n%s\n", msgDecodificada);
